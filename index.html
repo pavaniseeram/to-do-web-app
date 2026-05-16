@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Your Smart To-Do App</title>
+  <meta name="description" content="A clean, modern to-do list app to manage your daily tasks, set categories, dates, and stay productive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== APP WRAPPER ===== -->
+  <div class="app-wrapper" id="app">
+
+    <!-- ===== HEADER SECTION ===== -->
+    <header class="header" id="header">
+      <div class="header-content">
+        <div class="header-left">
+          <p class="header-greeting" id="greeting-text">Good Morning 👋</p>
+          <h1 class="header-title">My Tasks</h1>
+        </div>
+        <div class="header-right">
+          <div class="avatar" id="avatar-btn" title="Profile">TF</div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number" id="total-count">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" id="done-count">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" id="pending-count">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content" id="main-content">
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search tasks..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="search-clear" title="Clear search" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="category-section">
+        <h2 class="section-label">Categories</h2>
+        <div class="category-pills" id="category-pills">
+          <button class="pill active" data-category="all" id="cat-all">All</button>
+          <button class="pill" data-category="work" id="cat-work">💼 Work</button>
+          <button class="pill" data-category="personal" id="cat-personal">🏠 Personal</button>
+          <button class="pill" data-category="wishlist" id="cat-wishlist">⭐ Wishlist</button>
+        </div>
+      </div>
+
+      <!-- Add Task FAB Button -->
+      <button class="fab-btn" id="fab-btn" title="Add new task" aria-label="Add new task">
+        <span class="fab-icon">+</span>
+      </button>
+
+      <!-- Today's Tasks -->
+      <section class="task-section" id="today-section">
+        <div class="section-header">
+          <h2 class="section-title">📅 Today</h2>
+          <span class="task-badge" id="today-badge">0</span>
+        </div>
+        <div class="task-list" id="today-list">
+          <div class="empty-state" id="today-empty">
+            <div class="empty-icon">🌤️</div>
+            <p>No tasks for today!</p>
+            <small>Tap + to add a task</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming / Future Tasks -->
+      <section class="task-section" id="future-section">
+        <div class="section-header">
+          <h2 class="section-title">🗓️ Upcoming</h2>
+          <span class="task-badge" id="future-badge">0</span>
+        </div>
+        <div class="task-list" id="future-list">
+          <div class="empty-state" id="future-empty">
+            <div class="empty-icon">🔭</div>
+            <p>No upcoming tasks!</p>
+            <small>Plan ahead by adding tasks</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completed Tasks -->
+      <section class="task-section" id="completed-section">
+        <div class="section-header">
+          <h2 class="section-title">✅ Completed</h2>
+          <span class="task-badge completed-badge" id="completed-badge">0</span>
+        </div>
+        <div class="task-list" id="completed-list">
+          <div class="empty-state" id="completed-empty">
+            <div class="empty-icon">🏆</div>
+            <p>No completed tasks yet!</p>
+            <small>Complete a task to see it here</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spacer for bottom nav -->
+      <div style="height: 100px;"></div>
+
+    </main>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav class="bottom-nav" id="bottom-nav" role="navigation" aria-label="Main Navigation">
+      <button class="nav-item active" data-view="home" id="nav-home" aria-label="Home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-view="today" id="nav-today" aria-label="Today">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Today</span>
+      </button>
+      <button class="nav-item" data-view="add" id="nav-add" aria-label="Add Task">
+        <span class="nav-icon nav-add-icon">＋</span>
+        <span class="nav-label">Add</span>
+      </button>
+      <button class="nav-item" data-view="done" id="nav-done" aria-label="Done">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Done</span>
+      </button>
+      <button class="nav-item" data-view="search" id="nav-search" aria-label="Search">
+        <span class="nav-icon">🔍</span>
+        <span class="nav-label">Search</span>
+      </button>
+    </nav>
+
+  </div><!-- end .app-wrapper -->
+
+
+  <!-- ===== ADD / EDIT TASK MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+    <div class="modal" id="task-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">New Task</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <form class="modal-form" id="task-form" novalidate>
+
+        <!-- Task Title -->
+        <div class="form-group">
+          <label class="form-label" for="task-title">Task Title *</label>
+          <input
+            type="text"
+            id="task-title"
+            class="form-input"
+            placeholder="What do you need to do?"
+            maxlength="100"
+            required
+          />
+          <span class="char-count" id="title-count">0/100</span>
+        </div>
+
+        <!-- Task Description -->
+        <div class="form-group">
+          <label class="form-label" for="task-desc">Description (optional)</label>
+          <textarea
+            id="task-desc"
+            class="form-input form-textarea"
+            placeholder="Add more details..."
+            maxlength="300"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="category-select-group" id="category-select-group">
+            <label class="cat-option">
+              <input type="radio" name="category" value="work" id="cat-opt-work" />
+              <span class="cat-opt-label">💼 Work</span>
+            </label>
+            <label class="cat-option">
+              <input type="radio" name="category" value="personal" id="cat-opt-personal" checked />
+              <span class="cat-opt-label">🏠 Personal</span>
+            </label>
+            <label class="cat-option">
+              <input type="radio" name="category" value="wishlist" id="cat-opt-wishlist" />
+              <span class="cat-opt-label">⭐ Wishlist</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <div class="priority-group" id="priority-group">
+            <label class="priority-option">
+              <input type="radio" name="priority" value="low" id="prio-low" />
+              <span class="prio-label low">Low</span>
+            </label>
+            <label class="priority-option">
+              <input type="radio" name="priority" value="medium" id="prio-medium" checked />
+              <span class="prio-label medium">Medium</span>
+            </label>
+            <label class="priority-option">
+              <input type="radio" name="priority" value="high" id="prio-high" />
+              <span class="prio-label high">High</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Date & Time Row -->
+        <div class="form-row">
+          <div class="form-group half">
+            <label class="form-label" for="task-date">Date</label>
+            <input type="date" id="task-date" class="form-input" />
+          </div>
+          <div class="form-group half">
+            <label class="form-label" for="task-time">Time</label>
+            <input type="time" id="task-time" class="form-input" />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit" id="btn-submit">
+          <span id="submit-label">Add Task</span>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div class="modal-overlay" id="delete-overlay" aria-modal="true" role="dialog" aria-label="Confirm Delete">
+    <div class="modal confirm-modal" id="delete-modal">
+      <div class="confirm-icon">🗑️</div>
+      <h3 class="confirm-title">Delete Task?</h3>
+      <p class="confirm-msg">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" id="delete-cancel">Cancel</button>
+        <button class="btn-delete" id="delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
